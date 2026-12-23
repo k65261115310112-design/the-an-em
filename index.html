@@ -107,10 +107,6 @@ button.secondary{background:#66776a}
           <option>Món ăn vặt / Tráng miệng (bánh ngọt, chè, kem, đồ chiên rán nhẹ)</option>
         </select>
       </label>
-      <div class="field" id="drinkTagsField" hidden>
-        <span class="field-title">Tag phụ cho đồ uống · có thể chọn nhiều</span>
-        <div class="tag-list" id="drinkTags"></div>
-      </div>
       <label class="field">
         <span class="field-title">Ảnh món ăn <strong class="star">★</strong></span>
         <input id="foodPhoto" type="file" accept="image/*" required>
@@ -337,7 +333,6 @@ const DISCLAIMER =
   "Đây là trải nghiệm cá nhân, chỉ mang tính tham khảo. " +
   "Không kết luận món ăn an toàn hay không an toàn đối với tất cả người mắc GERD.";
 
-const DRINK_TAGS = ["Có caffeine","Có ga","Có sữa","Trái cây chua"];
 const INGREDIENT_TAGS = [
   "Cay / Ớt","Chua / Chanh / Giấm","Tỏi / Hành",
   "Nhiều dầu / Béo","Chưa chín kỹ","Hơi tanh / Mùi lạ"
@@ -430,7 +425,6 @@ function addCheckboxes(containerId, items, name = "") {
 }
 
 for (const [id, items] of Object.entries(OPTIONS)) addCheckboxes(id, items);
-addCheckboxes("drinkTags", DRINK_TAGS, "drinkTags");
 addCheckboxes("ingredientTags", INGREDIENT_TAGS, "ingredientTags");
 
 function selected(id) {
@@ -732,7 +726,6 @@ function makeContentCard(foodImage,menuImage) {
       ["Món",val("dish")],["Quán & địa chỉ",val("shopAddress")],
       ["Ngày",formattedDate()],["Giá tham khảo",val("price")],
       ["Phân loại",val("kind")],
-      ["Tag đồ uống",val("kind")==="Đồ uống"?checkedTags("drinkTags").join("; "):""]
     ],
     ingredients:[
       ["Nguyên liệu chính",val("ingredients")],
