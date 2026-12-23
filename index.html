@@ -6,170 +6,60 @@
 <title>Ăn Êm · Thẻ trải nghiệm món ăn</title>
 <style>
 :root {
-  --green:#245744;
-  --dark:#183d30;
-  --pale:#edf5ee;
-  --pink:#cf3977;
-  --ink:#25342c;
-  --muted:#617268;
-  --line:#d9e5db;
-  --bg:#f5f7f2;
+  --green:#245744; --dark:#183d30; --pale:#edf5ee;
+  --pink:#cf3977; --ink:#25342c; --muted:#617268;
+  --line:#d9e5db; --bg:#f5f7f2;
 }
 * { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:16px/1.5 Arial,sans-serif;
-}
-header {
-  padding:30px 18px;
-  background:linear-gradient(135deg,var(--dark),var(--green));
-  color:white;
-}
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Arial,sans-serif; }
+header { padding:30px 18px; background:linear-gradient(135deg,var(--dark),var(--green)); color:white; }
 .header-inner, main { max-width:1040px; margin:auto; }
 header h1 { margin:0; font-size:clamp(25px,4vw,36px); }
 header p { margin:5px 0 0; color:#e3eee5; }
 main { padding:20px 16px 48px; }
-.notice {
-  margin:0 0 19px;
-  padding:13px 16px;
-  border-left:4px solid var(--green);
-  border-radius:0 9px 9px 0;
-  background:var(--pale);
-}
-.panel {
-  margin:0 0 19px;
-  padding:22px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:white;
-}
+.notice { margin:0 0 19px; padding:13px 16px; border-left:4px solid var(--green); border-radius:0 9px 9px 0; background:var(--pale); }
+.panel { margin:0 0 19px; padding:22px; border:1px solid var(--line); border-radius:15px; background:white; }
 h2 { margin:0 0 17px; color:var(--green); font-size:21px; }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:0 18px;
-}
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px; }
 .field { display:block; margin:0 0 17px; }
 .field-title { display:block; margin-bottom:6px; }
 .star { color:var(--pink); }
-input:not([type="checkbox"]),select,textarea {
-  width:100%;
-  min-height:45px;
-  padding:10px 12px;
-  border:1px solid #b4c5b8;
-  border-radius:8px;
-  background:white;
-  color:var(--ink);
-  font:inherit;
+input:not([type="checkbox"]), select, textarea {
+  width:100%; min-height:45px; padding:10px 12px;
+  border:1px solid #b4c5b8; border-radius:8px;
+  background:white; color:var(--ink); font:inherit;
 }
 textarea { min-height:83px; resize:vertical; }
-input:focus,select:focus,textarea:focus,details:focus-within {
-  outline:2px solid #8eb59a;
-  outline-offset:1px;
-}
-small,.hint { color:var(--muted); }
+input:focus, select:focus, textarea:focus, details:focus-within { outline:2px solid #8eb59a; outline-offset:1px; }
+small, .hint { color:var(--muted); }
 small { display:block; margin-top:5px; }
-details.picker {
-  border:1px solid #b4c5b8;
-  border-radius:8px;
-  background:white;
-}
+details.picker { border:1px solid #b4c5b8; border-radius:8px; background:white; }
 details.picker summary {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  min-height:45px;
-  padding:10px 12px;
-  cursor:pointer;
-  list-style:none;
+  display:flex; align-items:center; justify-content:space-between;
+  min-height:45px; padding:10px 12px; cursor:pointer; list-style:none;
 }
 details.picker summary::-webkit-details-marker { display:none; }
-details.picker summary::after {
-  content:"▾";
-  flex:none;
-  margin-left:12px;
-  color:var(--green);
-}
+details.picker summary::after { content:"▾"; flex:none; margin-left:12px; color:var(--green); }
 details.picker[open] summary::after { content:"▴"; }
-.picker-options {
-  max-height:245px;
-  overflow:auto;
-  padding:11px 13px;
-  border-top:1px solid var(--line);
-}
-.picker-options label,.tag-list label {
-  display:flex;
-  align-items:flex-start;
-  gap:9px;
-  padding:5px 2px;
-  cursor:pointer;
-}
-.picker-options input,.tag-list input {
-  flex:none;
-  width:17px;
-  height:17px;
-  margin:4px 0 0;
-  accent-color:var(--green);
-}
-.tag-list {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:5px 12px;
-}
-button {
-  margin:5px 7px 5px 0;
-  padding:11px 17px;
-  border:0;
-  border-radius:8px;
-  background:var(--green);
-  color:white;
-  font:inherit;
-  cursor:pointer;
-}
+.picker-options { max-height:245px; overflow:auto; padding:11px 13px; border-top:1px solid var(--line); }
+.picker-options label, .tag-list label { display:flex; align-items:flex-start; gap:9px; padding:5px 2px; cursor:pointer; }
+.picker-options input, .tag-list input { flex:none; width:17px; height:17px; margin:4px 0 0; accent-color:var(--green); }
+.tag-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 12px; }
+button { margin:5px 7px 5px 0; padding:11px 17px; border:0; border-radius:8px; background:var(--green); color:white; font:inherit; cursor:pointer; }
 button:hover { background:var(--dark); }
 button.secondary { background:#66776a; }
 #error { color:#b12457; white-space:pre-wrap; }
-.results {
-  display:grid;
-  grid-template-columns:1fr;
-  gap:22px;
-}
+.results { display:grid; grid-template-columns:1fr; gap:22px; }
 .result { min-width:0; }
-.result canvas {
-  display:block;
-  width:100%;
-  height:auto;
-  border:1px solid var(--line);
-  border-radius:6px;
-}
+.result canvas { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
 .result p { margin:0 0 8px; color:var(--green); }
-@media(max-width:680px) {
-  .grid,.tag-list { grid-template-columns:1fr; }
-  .panel { padding:16px; }
-}
+@media(max-width:680px) { .grid,.tag-list { grid-template-columns:1fr; } .panel { padding:16px; } }
 @media print {
-  header,form,.notice,.actions,.result button,.result p,
-  #output>h2,#output>.hint { display:none!important; }
-  body,main,#output {
-    margin:0;
-    padding:0;
-    border:0;
-    background:white;
-  }
+  header,form,.notice,.actions,.result button,.result p,#output>h2,#output>.hint { display:none!important; }
+  body,main,#output { margin:0; padding:0; border:0; background:white; }
   .results { display:block; }
-  .result {
-    break-after:page;
-    page-break-after:always;
-  }
-  .result canvas {
-    display:block;
-    width:100%;
-    height:auto;
-    margin:auto;
-    border:0;
-  }
+  .result { break-after:page; page-break-after:always; }
+  .result canvas { display:block; width:100%; height:auto; margin:auto; border:0; }
 }
 </style>
 </head>
@@ -197,8 +87,7 @@ button.secondary { background:#66776a; }
       </label>
       <label class="field">
         <span class="field-title">Tên quán & địa chỉ <strong class="star">★</strong></span>
-        <input id="shopAddress" maxlength="180"
-               placeholder="Ví dụ: Bingxue 127P Chùa Láng" required>
+        <input id="shopAddress" maxlength="180" placeholder="Ví dụ: Bingxue 127P Chùa Láng" required>
       </label>
       <label class="field">
         <span class="field-title">Ngày trải nghiệm</span>
@@ -242,8 +131,7 @@ button.secondary { background:#66776a; }
     <h2>Phần 2 · Thành phần món</h2>
     <label class="field">
       <span class="field-title">Nguyên liệu chính <strong class="star">★</strong></span>
-      <textarea id="ingredients" required
-        placeholder="Chỉ ghi thành phần bạn biết, không tự suy đoán. Ví dụ: bún, ốc, sườn, cà chua, hành lá..."></textarea>
+      <textarea id="ingredients" required placeholder="Chỉ ghi thành phần bạn biết, không tự suy đoán. Ví dụ: bún, ốc, sườn, cà chua, hành lá..."></textarea>
     </label>
     <label class="field">
       <span class="field-title">Nguồn thông tin <strong class="star">★</strong></span>
@@ -258,8 +146,7 @@ button.secondary { background:#66776a; }
     </div>
     <label class="field">
       <span class="field-title">Ghi chú thành phần / gia vị cần lưu ý</span>
-      <textarea id="seasoning"
-        placeholder="Ví dụ: sốt me; ốc hơi tanh / chưa chín kỹ; rau sống nhiều. Bỏ trống nếu không rõ."></textarea>
+      <textarea id="seasoning" placeholder="Ví dụ: sốt me; ốc hơi tanh / chưa chín kỹ; rau sống nhiều. Bỏ trống nếu không rõ."></textarea>
     </label>
     <label class="field">
       <span class="field-title">Cách chế biến <strong class="star">★</strong></span>
@@ -289,13 +176,11 @@ button.secondary { background:#66776a; }
     </label>
     <label class="field">
       <span class="field-title">Ghi nhận khác về hương vị</span>
-      <textarea id="flavorNote"
-        placeholder="Mô tả cụ thể hơn về vị, mùi hoặc cảm nhận của bạn."></textarea>
+      <textarea id="flavorNote" placeholder="Mô tả cụ thể hơn về vị, mùi hoặc cảm nhận của bạn."></textarea>
     </label>
     <label class="field">
       <span class="field-title">Theo khẩu vị cá nhân, bạn thấy món này thế nào? <strong class="star">★</strong></span>
-      <textarea id="personalTaste" required
-        placeholder="Với khẩu vị cá nhân, mình thích món này ở điểm... nhưng chưa thích ở điểm..."></textarea>
+      <textarea id="personalTaste" required placeholder="Với khẩu vị cá nhân, mình thích món này ở điểm... nhưng chưa thích ở điểm..."></textarea>
     </label>
     <label class="field">
       <span class="field-title">Tổng thể đánh giá món (1–5 sao) <strong class="star">★</strong></span>
@@ -393,8 +278,7 @@ button.secondary { background:#66776a; }
     </label>
     <label class="field">
       <span class="field-title">Bối cảnh thực tế sau khi ăn <strong class="star">★</strong></span>
-      <textarea id="context" required
-        placeholder="Sau khi ăn bạn làm gì? Ví dụ: đi nhảy, tập thể dục, đi bộ, ngồi học hoặc nằm nghỉ. Ghi hoạt động và thời điểm nếu nhớ."></textarea>
+      <textarea id="context" required placeholder="Sau khi ăn bạn làm gì? Ví dụ: đi nhảy, tập thể dục, đi bộ, ngồi học hoặc nằm nghỉ. Ghi hoạt động và thời điểm nếu nhớ."></textarea>
     </label>
     <label class="field">
       <span class="field-title">Lưu ý / gợi ý gọi món cho người tham khảo</span>
@@ -424,8 +308,8 @@ button.secondary { background:#66776a; }
 <section class="panel" id="output" hidden>
   <h2>Bộ ảnh đã tạo</h2>
   <p class="hint">
-    Ảnh bìa 9:16 và một thẻ nội dung lớn 2400 × 1700 px.
-    Nội dung không bị chuyển sang bảng thứ hai.
+    Ảnh bìa 9:16 và một thẻ nội dung dọc dài.
+    Toàn bộ nội dung nằm trên một ảnh, không tạo bảng thứ hai.
   </p>
   <div class="actions">
     <button id="downloadAll" type="button">Tải ảnh PNG</button>
@@ -442,13 +326,13 @@ const $ = id => document.getElementById(id);
 const val = id => $(id).value.trim();
 
 const C = {
-  green: "#245744",
-  dark: "#183d30",
-  pale: "#edf5ee",
-  ink: "#25342c",
-  muted: "#617268",
-  white: "#ffffff",
-  bg: "#f5f7f2"
+  green:"#245744",
+  dark:"#183d30",
+  pale:"#edf5ee",
+  ink:"#25342c",
+  muted:"#617268",
+  white:"#ffffff",
+  bg:"#f5f7f2"
 };
 
 const DISCLAIMER =
@@ -456,12 +340,7 @@ const DISCLAIMER =
   "Không kết luận món ăn an toàn hay không an toàn đối với " +
   "tất cả người mắc GERD.";
 
-const DRINK_TAGS = [
-  "Có caffeine",
-  "Có ga",
-  "Có sữa",
-  "Trái cây chua"
-];
+const DRINK_TAGS = ["Có caffeine","Có ga","Có sữa","Trái cây chua"];
 
 const INGREDIENT_TAGS = [
   "Cay / Ớt",
@@ -603,9 +482,9 @@ const PICKERS = {
 function updatePicker(id) {
   const [summaryId, placeholder] = PICKERS[id];
   const summary = $(summaryId);
-  const items = selected(id);
   if (!summary) return;
 
+  const items = selected(id);
   summary.textContent = items.length
     ? `${items.length} mục đã chọn: ${items.slice(0, 2).join(", ")}${items.length > 2 ? "…" : ""}`
     : placeholder;
@@ -626,7 +505,6 @@ for (const id of Object.keys(PICKERS)) {
   });
 }
 
-/* Chọn “không khó chịu” sẽ bỏ chọn triệu chứng khác và ngược lại. */
 $("after").addEventListener("change", event => {
   const checks = [...$("after").querySelectorAll('input[type="checkbox"]')];
   const none = checks.find(
@@ -645,12 +523,14 @@ $("after").addEventListener("change", event => {
   ) {
     none.checked = false;
   }
+
   updatePicker("after");
 });
 
 $("kind").addEventListener("change", () => {
   const isDrink = val("kind") === "Đồ uống";
   $("drinkTagsField").hidden = !isDrink;
+
   if (!isDrink) {
     document.querySelectorAll('input[name="drinkTags"]')
       .forEach(input => { input.checked = false; });
@@ -670,7 +550,6 @@ function readImage(file) {
 
     const url = URL.createObjectURL(file);
     const image = new Image();
-
     image.onload = () => {
       URL.revokeObjectURL(url);
       resolve(image);
@@ -749,6 +628,7 @@ function wrap(ctx, text, maxWidth) {
     }
     if (line) result.push(line);
   }
+
   return result;
 }
 
@@ -760,6 +640,7 @@ function printLines(ctx, lines, x, y, font, lineHeight, color) {
   });
 }
 
+/* Ảnh giữ nguyên tỉ lệ, không bị crop hoặc kéo méo. */
 function drawContained(ctx, image, x, y, width, height) {
   rounded(ctx, x, y, width, height, 10, C.pale);
   const ratio = Math.min(
@@ -823,76 +704,149 @@ function makeCover(foodImage) {
   }
 
   printLines(
-    ctx,
-    wrap(ctx, DISCLAIMER, 970).slice(0, 3),
+    ctx, wrap(ctx, DISCLAIMER, 970).slice(0, 3),
     53, 1815, "23px Arial", 31, C.muted
   );
 
   return canvas;
 }
 
-/* Một thẻ nội dung duy nhất: 2400×1700 px. */
-const TABLE = {
-  width: 2400,
-  height: 1700,
+/*
+ * Một thẻ nội dung dọc duy nhất.
+ * Chiều cao canvas được tính theo nội dung để không phải tách bảng thứ hai.
+ */
+const CARD = {
+  width: 1600,
   margin: 48,
   top: 205,
   gap: 22,
-  infoWidth: 700,
-  photoWidth: 1582,
-  topRowHeight: 520,
-  lowerGap: 22,
-  lowerCellHeight: 470
+  infoWidth: 470,
+  photoHeight: 620,
+  sectionGap: 22,
+  sectionHeaderHeight: 76,
+  sectionPadding: 28,
+  fontSize: 34,
+  lineHeight: 46,
+  disclaimerFont: 24
 };
 
-function fitTextInBox(ctx, text, box, options = {}) {
+function makeRowsContent(rows) {
+  return rows
+    .filter(([, value]) =>
+      value !== null &&
+      value !== undefined &&
+      String(value).trim() !== ""
+    )
+    .map(([label, value]) => `${label}: ${value}`)
+    .join("\n\n");
+}
+
+function measureTextBlock(ctx, text, width, fontSize, lineHeight) {
+  ctx.font = `${fontSize}px Arial`;
+  const paragraphs = String(text || "").split("\n");
+  let count = 0;
+
+  for (const paragraph of paragraphs) {
+    if (!paragraph.trim()) {
+      count += 1;
+      continue;
+    }
+    count += wrap(ctx, paragraph, width).length;
+  }
+
+  return Math.max(count, 1) * lineHeight;
+}
+
+function fitLines(ctx, text, width, startSize, minSize, lineHeightRatio) {
+  let size = startSize;
+  let lines = [];
+
+  while (size >= minSize) {
+    ctx.font = `${size}px Arial`;
+    lines = [];
+
+    for (const paragraph of String(text || "").split("\n")) {
+      if (!paragraph.trim()) {
+        lines.push("");
+      } else {
+        lines.push(...wrap(ctx, paragraph, width));
+      }
+    }
+
+    const lineHeight = size * lineHeightRatio;
+    if (lines.length * lineHeight <= 100000) {
+      return { lines, size, lineHeight };
+    }
+    size -= 1;
+  }
+
+  ctx.font = `${minSize}px Arial`;
+  return {
+    lines: wrap(ctx, text, width),
+    size: minSize,
+    lineHeight: minSize * lineHeightRatio
+  };
+}
+
+function drawAutoText(ctx, text, box, options = {}) {
   const {
-    startSize = 38,
-    minSize = 24,
+    startSize = CARD.fontSize,
+    minSize = 22,
     lineHeightRatio = 1.32,
+    paddingX = CARD.sectionPadding,
+    paddingTop = 25,
+    paddingBottom = 28,
     color = C.ink,
-    fontWeight = "normal",
-    paddingX = 30,
-    paddingTop = 35,
-    paddingBottom = 25
+    fontWeight = "normal"
   } = options;
 
-  let fontSize = startSize;
-  let lines = [];
-  let lineHeight = fontSize * lineHeightRatio;
   const availableWidth = box.width - paddingX * 2;
   const availableHeight = box.height - paddingTop - paddingBottom;
 
-  while (fontSize >= minSize) {
-    ctx.font = `${fontWeight} ${fontSize}px Arial`;
-    lines = wrap(ctx, text, availableWidth);
-    lineHeight = fontSize * lineHeightRatio;
-    if (lines.length * lineHeight <= availableHeight) break;
-    fontSize -= 1;
-  }
+  let size = startSize;
+  let lines = [];
+  let lineHeight = size * lineHeightRatio;
 
-  ctx.font = `${fontWeight} ${fontSize}px Arial`;
+  do {
+    ctx.font = `${fontWeight} ${size}px Arial`;
+    lines = [];
+
+    for (const paragraph of String(text || "").split("\n")) {
+      if (!paragraph.trim()) {
+        lines.push("");
+      } else {
+        lines.push(...wrap(ctx, paragraph, availableWidth));
+      }
+    }
+
+    lineHeight = size * lineHeightRatio;
+
+    if (lines.length * lineHeight <= availableHeight) break;
+    size -= 1;
+  } while (size >= minSize);
+
+  ctx.font = `${fontWeight} ${size}px Arial`;
   ctx.fillStyle = color;
 
-  const maxLines = Math.max(1, Math.floor(availableHeight / lineHeight));
-  const visibleLines = lines.slice(0, maxLines);
+  const capacity = Math.max(1, Math.floor(availableHeight / lineHeight));
+  const visibleLines = lines.slice(0, capacity);
 
   visibleLines.forEach((line, index) => {
     ctx.fillText(
       line,
       box.x + paddingX,
-      box.y + paddingTop + fontSize + index * lineHeight
+      box.y + paddingTop + size + index * lineHeight
     );
   });
 
   return {
-    fontSize,
-    overflow: lines.slice(visibleLines.length)
+    overflow: lines.slice(visibleLines.length),
+    fontSize: size
   };
 }
 
-function drawTableHeader(ctx) {
-  rounded(ctx, 48, 35, TABLE.width - 96, 120, 24, C.green);
+function drawCardHeader(ctx) {
+  rounded(ctx, 48, 35, CARD.width - 96, 120, 24, C.green);
   ctx.fillStyle = C.white;
   ctx.font = "bold 56px Arial";
   ctx.fillText("ĂN ÊM · THẺ TRẢI NGHIỆM", 82, 112);
@@ -901,31 +855,23 @@ function drawTableHeader(ctx) {
   ctx.fillText("TRẢI NGHIỆM MÓN ĂN", 50, 190);
 }
 
-function drawContentCell(ctx, title, x, y, width, height, rows, options = {}) {
+function drawCardSection(ctx, title, x, y, width, height, rows, options = {}) {
   rounded(ctx, x, y, width, height, 18, C.white);
 
-  const headerHeight = options.headerHeight || 76;
+  const headerHeight = options.headerHeight || CARD.sectionHeaderHeight;
   rounded(ctx, x, y, width, headerHeight, 18, C.green);
   rect(ctx, x, y + headerHeight - 18, width, 18, C.green);
 
   ctx.fillStyle = C.white;
   ctx.font = "bold 34px Arial";
-  ctx.fillText(title, x + 28, y + 50);
+  ctx.fillText(title, x + 28, y + 51);
 
-  const content = rows
-    .filter(([, value]) =>
-      value !== null &&
-      value !== undefined &&
-      String(value).trim() !== ""
-    )
-    .map(([label, value]) => `${label}: ${value}`)
-    .join("\n\n");
+  const text = makeRowsContent(rows);
+  if (!text) return y + height;
 
-  if (!content) return;
-
-  fitTextInBox(
+  drawAutoText(
     ctx,
-    content,
+    text,
     {
       x,
       y: y + headerHeight,
@@ -933,17 +879,20 @@ function drawContentCell(ctx, title, x, y, width, height, rows, options = {}) {
       height: height - headerHeight
     },
     {
-      startSize: options.fontSize || 34,
-      minSize: options.minFontSize || 23,
-      paddingX: 28,
-      paddingTop: 22,
-      paddingBottom: 24,
-      lineHeightRatio: 1.3
+      startSize: options.fontSize || CARD.fontSize,
+      minSize: options.minFontSize || 20,
+      paddingX: options.paddingX || CARD.sectionPadding,
+      paddingTop: options.paddingTop || 23,
+      paddingBottom: options.paddingBottom || 25,
+      lineHeightRatio: options.lineHeightRatio || 1.32,
+      color: C.ink
     }
   );
+
+  return y + height;
 }
 
-function drawPhotoArea(ctx, foodImage, menuImage, x, y, width, height) {
+function drawPhotoSection(ctx, foodImage, menuImage, x, y, width, height) {
   rounded(ctx, x, y, width, height, 18, C.white);
 
   const headerHeight = 76;
@@ -952,21 +901,21 @@ function drawPhotoArea(ctx, foodImage, menuImage, x, y, width, height) {
 
   ctx.fillStyle = C.white;
   ctx.font = "bold 34px Arial";
-  ctx.fillText("ẢNH MÓN & MENU", x + 28, y + 50);
+  ctx.fillText("ẢNH MÓN & MENU", x + 28, y + 51);
 
   const padding = 18;
   const gap = 16;
-  const innerY = y + headerHeight + 14;
-  const innerHeight = height - headerHeight - padding - 14;
+  const imageY = y + headerHeight + 14;
+  const imageHeight = height - headerHeight - 28;
   const imageWidth = (width - padding * 2 - gap) / 2;
 
   drawContained(
     ctx,
     foodImage,
     x + padding,
-    innerY,
+    imageY,
     imageWidth,
-    innerHeight
+    imageHeight
   );
 
   const menuX = x + padding + imageWidth + gap;
@@ -976,39 +925,24 @@ function drawPhotoArea(ctx, foodImage, menuImage, x, y, width, height) {
       ctx,
       menuImage,
       menuX,
-      innerY,
+      imageY,
       imageWidth,
-      innerHeight
+      imageHeight
     );
   } else {
-    rounded(ctx, menuX, innerY, imageWidth, innerHeight, 10, C.pale);
-    fitTextInBox(
+    rounded(ctx, menuX, imageY, imageWidth, imageHeight, 10, C.pale);
+    drawAutoText(
       ctx,
       "Chưa có ảnh menu",
-      { x: menuX, y: innerY, width: imageWidth, height: innerHeight },
-      { startSize: 34, minSize: 24, color: C.muted }
+      { x: menuX, y: imageY, width: imageWidth, height: imageHeight },
+      { startSize: 36, minSize: 24, color: C.muted }
     );
   }
 }
 
-function makeContentCard(foodImage, menuImage) {
-  const { canvas, ctx } = makeCanvas(TABLE.width, TABLE.height);
-  drawTableHeader(ctx);
-
-  const x = TABLE.margin;
-  const y = TABLE.top;
-  const leftWidth = TABLE.infoWidth;
-  const rightX = x + leftWidth + TABLE.gap;
-  const rightWidth = TABLE.width - TABLE.margin - rightX;
-  const topHeight = TABLE.topRowHeight;
-
-  const lowerY = y + topHeight + TABLE.gap;
-  const lowerWidth = (TABLE.width - TABLE.margin * 2 - TABLE.gap) / 2;
-  const lowerHeight = TABLE.lowerCellHeight;
-
-  drawContentCell(
-    ctx, "THÔNG TIN MÓN", x, y, leftWidth, topHeight,
-    [
+function getCardSections() {
+  return {
+    info: [
       ["Món", val("dish")],
       ["Quán & địa chỉ", val("shopAddress")],
       ["Ngày", formattedDate()],
@@ -1018,15 +952,7 @@ function makeContentCard(foodImage, menuImage) {
         ? checkedTags("drinkTags").join("; ")
         : ""]
     ],
-    { fontSize: 32, minFontSize: 20 }
-  );
-
-  drawPhotoArea(ctx, foodImage, menuImage, rightX, y, rightWidth, topHeight);
-
-  drawContentCell(
-    ctx, "THÀNH PHẦN",
-    x, lowerY, lowerWidth, lowerHeight,
-    [
+    ingredients: [
       ["Nguyên liệu chính", val("ingredients")],
       ["Nguồn thông tin", selected("sources").join("; ")],
       ["Thành phần / gia vị cần lưu ý", checkedTags("ingredientTags").join("; ")],
@@ -1034,43 +960,19 @@ function makeContentCard(foodImage, menuImage) {
       ["Cách chế biến", selected("methods").join("; ")],
       ["Thông tin menu", val("menuNote")]
     ],
-    { fontSize: 34, minFontSize: 20 }
-  );
-
-  drawContentCell(
-    ctx, "HƯƠNG VỊ",
-    x + lowerWidth + TABLE.gap, lowerY, lowerWidth, lowerHeight,
-    [
+    flavor: [
       ["Vị nổi bật", selected("tastes").join("; ")],
       ["Mùi đặc trưng", selected("smells").join("; ")],
       ["Ghi nhận khác", val("flavorNote")],
       ["Nhận xét theo khẩu vị cá nhân", val("personalTaste")],
       ["Đánh giá tổng thể", `${val("rating")}/5 sao`]
     ],
-    { fontSize: 34, minFontSize: 20 }
-  );
-
-  const bottomY = lowerY + lowerHeight + TABLE.gap;
-  const bottomHeight = TABLE.height - bottomY - 105;
-  const portionWidth = 610;
-  const statusX = x + portionWidth + TABLE.gap;
-  const statusWidth = TABLE.width - TABLE.margin - statusX;
-
-  drawContentCell(
-    ctx, "KHẨU PHẦN",
-    x, bottomY, portionWidth, bottomHeight,
-    [
+    portion: [
       ["Kích cỡ", val("portion")],
       ["So với sức ăn", val("portionFit")],
       ["Ghi nhận khác", val("portionNote")]
     ],
-    { fontSize: 34, minFontSize: 20 }
-  );
-
-  drawContentCell(
-    ctx, "TÌNH TRẠNG & BỐI CẢNH",
-    statusX, bottomY, statusWidth, bottomHeight,
-    [
+    status: [
       ["Trước khi ăn", pickedText("before", "beforeOther")],
       ["Trong khi ăn", pickedText("during", "duringOther")],
       ["Sau khi ăn", pickedText("after", "afterOther")],
@@ -1079,18 +981,138 @@ function makeContentCard(foodImage, menuImage) {
       ["Lưu ý / gợi ý gọi món", val("advice")],
       ["Có muốn ăn lại món này?", val("returnChoice")],
       ["Vì sao?", val("reason")]
-    ],
-    { fontSize: 34, minFontSize: 18 }
+    ]
+  };
+}
+
+function makeContentCard(foodImage, menuImage) {
+  const sections = getCardSections();
+
+  /* Đo chiều cao cần thiết cho các phần chữ để thẻ tự dài xuống. */
+  const measureCanvas = document.createElement("canvas");
+  const measureCtx = measureCanvas.getContext("2d");
+
+  if (!measureCtx) {
+    throw new Error("Trình duyệt không hỗ trợ đo nội dung thẻ.");
+  }
+
+  const margin = 48;
+  const gap = 24;
+  const top = 205;
+  const infoWidth = 700;
+  const photoWidth = CARD.width - margin * 2 - infoWidth - gap;
+  const lowerWidth = (CARD.width - margin * 2 - gap) / 2;
+
+  const infoText = makeRowsContent(sections.info);
+  const ingredientText = makeRowsContent(sections.ingredients);
+  const flavorText = makeRowsContent(sections.flavor);
+  const portionText = makeRowsContent(sections.portion);
+  const statusText = makeRowsContent(sections.status);
+
+  const textHeight = (text, width, size, lineRatio, padTop, padBottom) => {
+    const usableWidth = width - CARD.sectionPadding * 2;
+    measureCtx.font = `${size}px Arial`;
+
+    let lineCount = 0;
+    for (const paragraph of String(text || "").split("\n")) {
+      lineCount += paragraph.trim()
+        ? wrap(measureCtx, paragraph, usableWidth).length
+        : 1;
+    }
+
+    return Math.max(
+      CARD.sectionHeaderHeight + padTop + padBottom + 20,
+      CARD.sectionHeaderHeight + lineCount * size * lineRatio + padTop + padBottom
+    );
+  };
+
+  const topHeight = Math.max(
+    500,
+    textHeight(infoText, infoWidth, 32, 1.32, 25, 30)
   );
 
-  const footerLines = wrap(ctx, DISCLAIMER, TABLE.width - 100);
+  const ingredientHeight = textHeight(ingredientText, lowerWidth, 33, 1.34, 25, 30);
+  const flavorHeight = textHeight(flavorText, lowerWidth, 33, 1.34, 25, 30);
+  const portionHeight = textHeight(portionText, lowerWidth, 33, 1.34, 25, 30);
+  const statusHeight = textHeight(statusText, lowerWidth, 33, 1.34, 25, 30);
+
+  const middleHeight = Math.max(ingredientHeight, flavorHeight, 410);
+  const bottomHeight = Math.max(portionHeight, statusHeight, 470);
+
+  const contentBottom =
+    top + topHeight +
+    gap + middleHeight +
+    gap + bottomHeight;
+
+  const footerHeight = 80;
+  const canvasHeight = Math.ceil(contentBottom + footerHeight + 35);
+
+  const { canvas, ctx } = makeCanvas(CARD.width, canvasHeight);
+  drawCardHeader(ctx);
+
+  const x = margin;
+  const rightX = x + infoWidth + gap;
+
+  /* Hàng đầu: thông tin bên trái, ảnh lớn bên phải. */
+  drawCardSection(
+    ctx, "THÔNG TIN MÓN",
+    x, top, infoWidth, topHeight,
+    sections.info,
+    { fontSize:32, minFontSize:22 }
+  );
+
+  drawPhotoSection(
+    ctx, foodImage, menuImage,
+    rightX, top, photoWidth, topHeight
+  );
+
+  const middleY = top + topHeight + gap;
+
+  drawCardSection(
+    ctx, "THÀNH PHẦN",
+    x, middleY, lowerWidth, middleHeight,
+    sections.ingredients,
+    { fontSize:33, minFontSize:21 }
+  );
+
+  drawCardSection(
+    ctx, "HƯƠNG VỊ",
+    x + lowerWidth + gap, middleY, lowerWidth, middleHeight,
+    sections.flavor,
+    { fontSize:33, minFontSize:21 }
+  );
+
+  const bottomY = middleY + middleHeight + gap;
+
+  /* Ô tình trạng rộng hơn để các ghi chú dài dễ đọc. */
+  const portionWidth = 600;
+  const statusX = x + portionWidth + gap;
+  const statusWidth = CARD.width - margin - statusX;
+
+  drawCardSection(
+    ctx, "KHẨU PHẦN",
+    x, bottomY, portionWidth, bottomHeight,
+    sections.portion,
+    { fontSize:33, minFontSize:21 }
+  );
+
+  drawCardSection(
+    ctx, "TÌNH TRẠNG & BỐI CẢNH",
+    statusX, bottomY, statusWidth, bottomHeight,
+    sections.status,
+    { fontSize:34, minFontSize:21 }
+  );
+
+  const footerY = bottomY + bottomHeight + 30;
+  const footerLines = wrap(ctx, DISCLAIMER, CARD.width - 100);
+
   printLines(
     ctx,
-    footerLines.slice(0, 2),
+    footerLines,
     50,
-    TABLE.height - 48,
+    footerY,
     "22px Arial",
-    27,
+    29,
     C.muted
   );
 
@@ -1119,7 +1141,7 @@ function showResults(canvases) {
     const caption = document.createElement("p");
     caption.textContent = index === 0
       ? "Ảnh bìa · 9:16"
-      : "Ảnh nội dung · một bảng lớn";
+      : "Ảnh nội dung · một thẻ dọc dài";
 
     const button = document.createElement("button");
     button.type = "button";
@@ -1138,7 +1160,7 @@ function showResults(canvases) {
   });
 
   $("output").hidden = false;
-  $("output").scrollIntoView({ behavior: "smooth" });
+  $("output").scrollIntoView({ behavior:"smooth" });
 }
 
 $("form").addEventListener("submit", async event => {
@@ -1157,8 +1179,8 @@ $("form").addEventListener("submit", async event => {
       $("error").textContent = message;
       $(pickerId).open = true;
       $(pickerId).scrollIntoView({
-        behavior: "smooth",
-        block: "center"
+        behavior:"smooth",
+        block:"center"
       });
       return;
     }
