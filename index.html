@@ -8,31 +8,31 @@
 :root{
   --green:#245744;--dark:#183d30;--pale:#edf5ee;
   --pink:#cf3977;--ink:#25342c;--muted:#617268;
-  --line:#d9e5db;--bg:#f5f7f2;
+  --line:#d9e5db;--bg:#f5f7f2;--cream:#fbf8e9;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,sans-serif}
-header{padding:30px 18px;background:linear-gradient(135deg,var(--dark),var(--green));color:#fff}
+header{padding:30px 18px;background:linear-gradient(135deg,var(--dark),var(--green));color:white}
 .header-inner,main{max-width:1040px;margin:auto}
 header h1{margin:0;font-size:clamp(25px,4vw,36px)}
 header p{margin:5px 0 0;color:#e3eee5}
 main{padding:20px 16px 48px}
 .notice{margin:0 0 19px;padding:13px 16px;border-left:4px solid var(--green);border-radius:0 9px 9px 0;background:var(--pale)}
-.panel{margin:0 0 19px;padding:22px;border:1px solid var(--line);border-radius:15px;background:#fff}
+.panel{margin:0 0 19px;padding:22px;border:1px solid var(--line);border-radius:15px;background:white}
 h2{margin:0 0 17px;color:var(--green);font-size:21px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
 .field{display:block;margin:0 0 17px}
 .field-title{display:block;margin-bottom:6px}
 .star{color:var(--pink)}
-input:not([type=checkbox]),select,textarea{
+input:not([type="checkbox"]),select,textarea{
   width:100%;min-height:45px;padding:10px 12px;border:1px solid #b4c5b8;
-  border-radius:8px;background:#fff;color:var(--ink);font:inherit
+  border-radius:8px;background:white;color:var(--ink);font:inherit
 }
 textarea{min-height:83px;resize:vertical}
 input:focus,select:focus,textarea:focus,details:focus-within{outline:2px solid #8eb59a;outline-offset:1px}
 small,.hint{color:var(--muted)}
 small{display:block;margin-top:5px}
-details.picker{border:1px solid #b4c5b8;border-radius:8px;background:#fff}
+details.picker{border:1px solid #b4c5b8;border-radius:8px;background:white}
 details.picker summary{
   display:flex;align-items:center;justify-content:space-between;
   min-height:45px;padding:10px 12px;cursor:pointer;list-style:none
@@ -44,13 +44,13 @@ details.picker[open] summary::after{content:"▴"}
 .picker-options label,.tag-list label{display:flex;align-items:flex-start;gap:9px;padding:5px 2px;cursor:pointer}
 .picker-options input,.tag-list input{flex:none;width:17px;height:17px;margin:4px 0 0;accent-color:var(--green)}
 .tag-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
-button{margin:5px 7px 5px 0;padding:11px 17px;border:0;border-radius:8px;background:var(--green);color:#fff;font:inherit;cursor:pointer}
+button{margin:5px 7px 5px 0;padding:11px 17px;border:0;border-radius:8px;background:var(--green);color:white;font:inherit;cursor:pointer}
 button:hover{background:var(--dark)}
 button.secondary{background:#66776a}
 #error{color:#b12457;white-space:pre-wrap}
 .results{display:grid;grid-template-columns:1fr;gap:22px}
 .result{min-width:0}
-.result canvas{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.result canvas{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--cream)}
 .result p{margin:0 0 8px;color:var(--green)}
 @media(max-width:680px){.grid,.tag-list{grid-template-columns:1fr}.panel{padding:16px}}
 @media print{
@@ -327,13 +327,14 @@ const $ = id => document.getElementById(id);
 const val = id => $(id).value.trim();
 
 const C = {
-  green:"#245744",
-  dark:"#183d30",
-  pale:"#edf5ee",
-  ink:"#25342c",
-  muted:"#617268",
-  white:"#ffffff",
-  bg:"#f5f7f2"
+  green: "#245744",
+  dark: "#183d30",
+  pale: "#edf5ee",
+  pink: "#cf3977",
+  ink: "#25342c",
+  muted: "#617268",
+  white: "#ffffff",
+  bg: "#f5f7f2"
 };
 
 const DISCLAIMER =
@@ -627,7 +628,6 @@ function wrap(ctx, text, maxWidth) {
     }
     if (line) result.push(line);
   }
-
   return result;
 }
 
@@ -639,9 +639,9 @@ function printLines(ctx, lines, x, y, font, lineHeight, color) {
   });
 }
 
+/* Ảnh nguyên vẹn trong khung; không cắt hoặc kéo méo. */
 function drawContained(ctx, image, x, y, width, height) {
   rounded(ctx, x, y, width, height, 10, C.pale);
-
   const ratio = Math.min(
     width / image.naturalWidth,
     height / image.naturalHeight
@@ -703,22 +703,23 @@ function makeCover(foodImage) {
   }
 
   printLines(
-    ctx, wrap(ctx, DISCLAIMER, 970).slice(0, 3),
+    ctx,
+    wrap(ctx, DISCLAIMER, 970).slice(0, 3),
     53, 1815, "23px Arial", 31, C.muted
   );
 
   return canvas;
 }
 
-/* Một thẻ nội dung dọc duy nhất; chiều cao tự tăng theo lượng nội dung. */
+/* Một thẻ nội dung duy nhất; các khối dọc tự cao theo câu trả lời. */
 const CARD = {
   width: 1600,
   margin: 48,
   top: 205,
   gap: 22,
   infoWidth: 470,
-  topRowMinHeight: 620,
-  sectionHeaderHeight: 76,
+  minTopHeight: 620,
+  headerHeight: 76,
   paddingX: 28,
   paddingTop: 25,
   paddingBottom: 28,
@@ -738,37 +739,38 @@ function rowsToText(rows) {
     .join("\n\n");
 }
 
-function measureBlockHeight(ctx, text, width, fontSize) {
+function measureSectionHeight(ctx, text, width, fontSize) {
   const usableWidth = width - CARD.paddingX * 2;
   ctx.font = `${fontSize}px Arial`;
 
-  let count = 0;
+  let lineCount = 0;
   for (const paragraph of String(text || "").split("\n")) {
-    count += paragraph.trim()
+    lineCount += paragraph.trim()
       ? wrap(ctx, paragraph, usableWidth).length
       : 1;
   }
 
-  return CARD.sectionHeaderHeight +
+  return CARD.headerHeight +
     CARD.paddingTop +
     CARD.paddingBottom +
-    Math.max(count, 1) * fontSize * CARD.lineHeightRatio;
+    Math.max(lineCount, 1) * fontSize * CARD.lineHeightRatio;
 }
 
-function drawAutoSection(ctx, title, x, y, width, height, text) {
-  rounded(ctx, x, y, width, height, 18, C.white);
-  rounded(ctx, x, y, width, CARD.sectionHeaderHeight, 18, C.green);
-  rect(ctx, x, y + CARD.sectionHeaderHeight - 18, width, 18, C.green);
+function drawAutoSection(ctx, title, x, y, width, height, text, minHeight = 0) {
+  const requiredHeight = Math.max(height, minHeight);
+  rounded(ctx, x, y, width, requiredHeight, 18, C.white);
+  rounded(ctx, x, y, width, CARD.headerHeight, 18, C.green);
+  rect(ctx, x, y + CARD.headerHeight - 18, width, 18, C.green);
 
   ctx.fillStyle = C.white;
   ctx.font = "bold 34px Arial";
   ctx.fillText(title, x + 28, y + 51);
 
-  if (!text) return;
+  if (!text) return requiredHeight;
 
   const availableWidth = width - CARD.paddingX * 2;
   const availableHeight =
-    height - CARD.sectionHeaderHeight - CARD.paddingTop - CARD.paddingBottom;
+    requiredHeight - CARD.headerHeight - CARD.paddingTop - CARD.paddingBottom;
 
   let fontSize = CARD.fontSize;
   let lines = [];
@@ -792,51 +794,45 @@ function drawAutoSection(ctx, title, x, y, width, height, text) {
   } while (fontSize >= CARD.minFontSize);
 
   /*
-   * Nếu nội dung vượt sức chứa cả khi co chữ, tăng chiều cao ô.
-   * Chiều cao toàn ảnh được tính theo các ô nên chữ không bị cắt.
+   * Chiều cao được đo trước khi vẽ. Nếu chữ vẫn không vừa,
+   * mở rộng ô để giữ toàn bộ nội dung, không cắt chữ.
    */
-  if (lines.length * lineHeight > availableHeight) {
-    const neededHeight =
-      CARD.sectionHeaderHeight +
-      CARD.paddingTop +
-      CARD.paddingBottom +
-      lines.length * lineHeight;
+  const neededHeight =
+    CARD.headerHeight +
+    CARD.paddingTop +
+    CARD.paddingBottom +
+    lines.length * lineHeight;
 
-    height = Math.max(height, neededHeight);
-    rounded(ctx, x, y, width, height, 18, C.white);
-    rounded(ctx, x, y, width, CARD.sectionHeaderHeight, 18, C.green);
-    rect(ctx, x, y + CARD.sectionHeaderHeight - 18, width, 18, C.green);
+  const finalHeight = Math.max(requiredHeight, neededHeight);
+
+  if (finalHeight > requiredHeight) {
+    rounded(ctx, x, y, width, finalHeight, 18, C.white);
+    rounded(ctx, x, y, width, CARD.headerHeight, 18, C.green);
+    rect(ctx, x, y + CARD.headerHeight - 18, width, 18, C.green);
     ctx.fillStyle = C.white;
     ctx.font = "bold 34px Arial";
     ctx.fillText(title, x + 28, y + 51);
-
-    fontSize = CARD.minFontSize;
-    lineHeight = fontSize * CARD.lineHeightRatio;
-    ctx.font = `${fontSize}px Arial`;
-    lines = [];
-    for (const paragraph of String(text).split("\n")) {
-      lines.push(...(paragraph.trim()
-        ? wrap(ctx, paragraph, availableWidth)
-        : [""]));
-    }
   }
 
   ctx.font = `${fontSize}px Arial`;
   ctx.fillStyle = C.ink;
+
   lines.forEach((line, index) => {
     ctx.fillText(
       line,
       x + CARD.paddingX,
-      y + CARD.sectionHeaderHeight + CARD.paddingTop +
+      y + CARD.headerHeight + CARD.paddingTop +
         fontSize + index * lineHeight
     );
   });
+
+  return finalHeight;
 }
 
 function drawPhotoSection(ctx, foodImage, menuImage, x, y, width, height) {
   rounded(ctx, x, y, width, height, 18, C.white);
-  rounded(ctx, x, y, width, CARD.sectionHeaderHeight, 18, C.green);
-  rect(ctx, x, y + CARD.sectionHeaderHeight - 18, width, 18, C.green);
+  rounded(ctx, x, y, width, CARD.headerHeight, 18, C.green);
+  rect(ctx, x, y + CARD.headerHeight - 18, width, 18, C.green);
 
   ctx.fillStyle = C.white;
   ctx.font = "bold 34px Arial";
@@ -844,8 +840,8 @@ function drawPhotoSection(ctx, foodImage, menuImage, x, y, width, height) {
 
   const padding = 18;
   const gap = 18;
-  const imageY = y + CARD.sectionHeaderHeight + 14;
-  const imageHeight = height - CARD.sectionHeaderHeight - 28;
+  const imageY = y + CARD.headerHeight + 14;
+  const imageHeight = height - CARD.headerHeight - 28;
   const imageWidth = (width - padding * 2 - gap) / 2;
 
   drawContained(ctx, foodImage, x + padding, imageY, imageWidth, imageHeight);
@@ -868,71 +864,76 @@ function drawPhotoSection(ctx, foodImage, menuImage, x, y, width, height) {
 }
 
 function makeContentCard(foodImage, menuImage) {
-  const margin = CARD.margin;
-  const gap = CARD.gap;
-  const top = CARD.top;
-  const infoWidth = 470;
-  const photoX = margin + infoWidth + gap;
-  const photoWidth = CARD.width - margin - photoX;
-  const lowerWidth = (CARD.width - margin * 2 - gap) / 2;
-
-  const infoRows = [
-    ["Món", val("dish")],
-    ["Quán & địa chỉ", val("shopAddress")],
-    ["Ngày", formattedDate()],
-    ["Giá", val("price")],
-    ["Phân loại", val("kind")],
-    ["Tag đồ uống", val("kind") === "Đồ uống"
-      ? checkedTags("drinkTags").join("; ")
-      : ""]
-  ];
-
-  const ingredientRows = [
-    ["Nguyên liệu chính", val("ingredients")],
-    ["Nguồn thông tin", selected("sources").join("; ")],
-    ["Thành phần / gia vị cần lưu ý", checkedTags("ingredientTags").join("; ")],
-    ["Ghi chú thành phần / gia vị", val("seasoning")],
-    ["Cách chế biến", selected("methods").join("; ")],
-    ["Thông tin menu", val("menuNote")]
-  ];
-
-  const flavorRows = [
-    ["Vị nổi bật", selected("tastes").join("; ")],
-    ["Mùi đặc trưng", selected("smells").join("; ")],
-    ["Ghi nhận khác", val("flavorNote")],
-    ["Nhận xét theo khẩu vị cá nhân", val("personalTaste")],
-    ["Đánh giá tổng thể", `${val("rating")}/5 sao`]
-  ];
-
-  const portionRows = [
-    ["Kích cỡ", val("portion")],
-    ["So với sức ăn", val("portionFit")],
-    ["Ghi nhận khác", val("portionNote")]
-  ];
-
-  const statusRows = [
-    ["Trước khi ăn", pickedText("before", "beforeOther")],
-    ["Trong khi ăn", pickedText("during", "duringOther")],
-    ["Sau khi ăn", pickedText("after", "afterOther")],
-    ["Thời điểm xuất hiện", val("when")],
-    ["Bối cảnh thực tế sau ăn", val("context")],
-    ["Lưu ý / gợi ý gọi món", val("advice")],
-    ["Có muốn ăn lại món này?", val("returnChoice")],
-    ["Vì sao?", val("reason")]
-  ];
+  const sections = {
+    info: [
+      ["Món", val("dish")],
+      ["Quán & địa chỉ", val("shopAddress")],
+      ["Ngày", formattedDate()],
+      ["Giá", val("price")],
+      ["Phân loại", val("kind")],
+      ["Tag đồ uống", val("kind") === "Đồ uống"
+        ? checkedTags("drinkTags").join("; ")
+        : ""]
+    ],
+    ingredients: [
+      ["Nguyên liệu chính", val("ingredients")],
+      ["Nguồn thông tin", selected("sources").join("; ")],
+      ["Thành phần / gia vị cần lưu ý", checkedTags("ingredientTags").join("; ")],
+      ["Ghi chú thành phần / gia vị", val("seasoning")],
+      ["Cách chế biến", selected("methods").join("; ")],
+      ["Thông tin menu", val("menuNote")]
+    ],
+    flavor: [
+      ["Vị nổi bật", selected("tastes").join("; ")],
+      ["Mùi đặc trưng", selected("smells").join("; ")],
+      ["Ghi nhận khác", val("flavorNote")],
+      ["Nhận xét theo khẩu vị cá nhân", val("personalTaste")],
+      ["Đánh giá tổng thể", `${val("rating")}/5 sao`]
+    ],
+    portion: [
+      ["Kích cỡ", val("portion")],
+      ["So với sức ăn", val("portionFit")],
+      ["Ghi nhận khác", val("portionNote")]
+    ],
+    status: [
+      ["Trước khi ăn", pickedText("before", "beforeOther")],
+      ["Trong khi ăn", pickedText("during", "duringOther")],
+      ["Sau khi ăn", pickedText("after", "afterOther")],
+      ["Thời điểm xuất hiện", val("when")],
+      ["Bối cảnh thực tế sau ăn", val("context")],
+      ["Lưu ý / gợi ý gọi món", val("advice")],
+      ["Có muốn ăn lại món này?", val("returnChoice")],
+      ["Vì sao?", val("reason")]
+    ]
+  };
 
   const measureCanvas = document.createElement("canvas");
   const measureCtx = measureCanvas.getContext("2d");
   if (!measureCtx) throw new Error("Không thể đo nội dung thẻ.");
 
+  const margin = 48;
+  const gap = 22;
+  const top = 205;
+  const infoWidth = 470;
+  const photoX = margin + infoWidth + gap;
+  const photoWidth = CARD.width - margin - photoX;
+  const lowerWidth = (CARD.width - margin * 2 - gap) / 2;
+
+  const infoText = rowsToText(sections.info);
+  const ingredientsText = rowsToText(sections.ingredients);
+  const flavorText = rowsToText(sections.flavor);
+  const portionText = rowsToText(sections.portion);
+  const statusText = rowsToText(sections.status);
+
   const infoHeight = Math.max(
-    620,
-    measureBlockHeight(measureCtx, rowsToText(infoRows), infoWidth, 31)
+    CARD.minTopHeight,
+    measureSectionHeight(measureCtx, infoText, infoWidth, 31)
   );
+
   const middleHeight = Math.max(
-    470,
-    measureBlockHeight(measureCtx, rowsToText(ingredientRows), lowerWidth, 33),
-    measureBlockHeight(measureCtx, rowsToText(flavorRows), lowerWidth, 33)
+    450,
+    measureSectionHeight(measureCtx, ingredientsText, lowerWidth, 33),
+    measureSectionHeight(measureCtx, flavorText, lowerWidth, 33)
   );
 
   const portionWidth = 600;
@@ -940,24 +941,31 @@ function makeContentCard(foodImage, menuImage) {
   const statusWidth = CARD.width - margin - statusX;
 
   const bottomHeight = Math.max(
-    500,
-    measureBlockHeight(measureCtx, rowsToText(portionRows), portionWidth, 33),
-    measureBlockHeight(measureCtx, rowsToText(statusRows), statusWidth, 33)
+    480,
+    measureSectionHeight(measureCtx, portionText, portionWidth, 33),
+    measureSectionHeight(measureCtx, statusText, statusWidth, 33)
   );
 
   const middleY = top + infoHeight + gap;
   const bottomY = middleY + middleHeight + gap;
-  const footerY = bottomY + bottomHeight + 42;
-  const canvasHeight = Math.ceil(footerY + 75);
+  const footerY = bottomY + bottomHeight + 34;
+  const canvasHeight = Math.ceil(footerY + 72);
 
   const { canvas, ctx } = makeCanvas(CARD.width, canvasHeight);
-  drawCardHeader(ctx);
 
-  /* Hàng đầu: thông tin món bên trái, ảnh lớn bên phải. */
+  rounded(ctx, 48, 35, CARD.width - 96, 120, 24, C.green);
+  ctx.fillStyle = C.white;
+  ctx.font = "bold 56px Arial";
+  ctx.fillText("ĂN ÊM · THẺ TRẢI NGHIỆM", 82, 112);
+
+  ctx.fillStyle = C.muted;
+  ctx.font = "28px Arial";
+  ctx.fillText("TRẢI NGHIỆM MÓN ĂN", 50, 190);
+
+  /* Bố cục đầu thẻ: thông tin món bên trái, ảnh lớn bên phải. */
   drawAutoSection(
     ctx, "THÔNG TIN MÓN",
-    margin, top, infoWidth, infoHeight,
-    rowsToText(infoRows)
+    margin, top, infoWidth, infoHeight, infoText
   );
 
   drawPhotoSection(
@@ -965,35 +973,32 @@ function makeContentCard(foodImage, menuImage) {
     photoX, top, photoWidth, infoHeight
   );
 
-  /* Hai hàng nội dung, tất cả trên cùng một ảnh dọc. */
   drawAutoSection(
     ctx, "THÀNH PHẦN",
-    margin, middleY, lowerWidth, middleHeight,
-    rowsToText(ingredientRows)
+    margin, middleY, lowerWidth, middleHeight, ingredientsText
   );
 
   drawAutoSection(
     ctx, "HƯƠNG VỊ",
-    margin + lowerWidth + gap, middleY, lowerWidth, middleHeight,
-    rowsToText(flavorRows)
+    margin + lowerWidth + gap, middleY,
+    lowerWidth, middleHeight, flavorText
   );
 
   drawAutoSection(
     ctx, "KHẨU PHẦN",
-    margin, bottomY, portionWidth, bottomHeight,
-    rowsToText(portionRows)
+    margin, bottomY, portionWidth, bottomHeight, portionText
   );
 
   drawAutoSection(
-    ctx, "TÌNH TRẠNG & BỐI CẢNH",
-    statusX, bottomY, statusWidth, bottomHeight,
-    rowsToText(statusRows)
+    ctx, "TÌNH TRẠNG CƠ THỂ",
+    statusX, bottomY, statusWidth, bottomHeight, statusText
   );
 
   printLines(
     ctx,
     wrap(ctx, DISCLAIMER, CARD.width - 100),
-    50, footerY,
+    50,
+    footerY,
     "22px Arial",
     29,
     C.muted
@@ -1024,7 +1029,7 @@ function showResults(canvases) {
     const caption = document.createElement("p");
     caption.textContent = index === 0
       ? "Ảnh bìa · 9:16"
-      : "Ảnh nội dung · một thẻ dọc dài";
+      : "Ảnh khảo sát · một thẻ dọc dài";
 
     const button = document.createElement("button");
     button.type = "button";
@@ -1034,7 +1039,7 @@ function showResults(canvases) {
         canvas,
         index === 0
           ? "an-em-anh-bia.png"
-          : "an-em-the-noi-dung.png"
+          : "an-em-the-khao-sat.png"
       );
     });
 
