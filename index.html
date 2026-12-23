@@ -330,8 +330,7 @@ const C = {
 };
 
 const DISCLAIMER =
-  "Đây là trải nghiệm cá nhân, chỉ mang tính tham khảo. " +
-  "Không kết luận món ăn an toàn hay không an toàn đối với tất cả người mắc GERD.";
+  "Đây là trải nghiệm cá nhân, chỉ mang tính tham khảo. Không phải kết luận " +
 
 const INGREDIENT_TAGS = [
   "Cay / Ớt","Chua / Chanh / Giấm","Tỏi / Hành",
@@ -867,7 +866,7 @@ printLines(
 
     ctx.fillStyle=C.green;
     ctx.font="italic bold 28px Arial";
-    const slogan="Ăn Êm - Chia sẻ thật, chọn món yên tâm";
+    const slogan="Ăn Êm - Chia sẻ thật - Chọn món yên tâm";
     const sw=ctx.measureText(slogan).width;
     ctx.fillText(slogan,(CARD.width-sw)/2,decoY+27);
 
