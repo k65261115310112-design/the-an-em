@@ -826,7 +826,7 @@ function makeContentCard(foodImage,menuImage) {
     rounded(ctx,margin,168,590,52,26,"#e8f0bd");
     ctx.fillStyle=C.green;
     ctx.font="bold 27px Arial";
-    ctx.fillText("✦  Đây là trải nghiệm cá nhân, chỉ mang tính tham khảo. Không kết luận món ăn an toàn hay không an toàn  
+    ctx.fillText("✦  Đây là trải nghiệm cá nhân, chỉ mang tính tham khảo. Không phải kết luận ",margin+24,203);
 
     drawSurveySection(ctx,"THÔNG TIN MÓN",
       margin,top,infoWidth,infoH,rowsToText(S.info),
@@ -863,7 +863,7 @@ function makeContentCard(foodImage,menuImage) {
 
     ctx.fillStyle=C.green;
     ctx.font="italic bold 28px Arial";
-    const slogan="Ăn Êm - Chia sẻ thật, chọn món yên tâm";
+    const slogan="Ăn Êm · Sống khỏe hơn cùng GERD";
     const sw=ctx.measureText(slogan).width;
     ctx.fillText(slogan,(CARD.width-sw)/2,decoY+27);
 
