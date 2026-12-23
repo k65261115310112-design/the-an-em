@@ -625,7 +625,7 @@ function makeCover(foodImage) {
 const CARD = {
   width:1500,
   margin:42,
-  top:205,
+  top:260,
   gap:22,
   infoWidth:450,
   headerHeight:76,
@@ -816,10 +816,21 @@ function makeContentCard(foodImage,menuImage) {
       ctx.fillText("ĂN ÊM · THẺ TRẢI NGHIỆM",185,108);
     }
 
-    rounded(ctx,margin,168,590,52,26,"#e8f0bd");
-    ctx.fillStyle=C.green;
-    ctx.font="bold 27px Arial";
-    ctx.fillText("✦  Đây là trải nghiệm cá nhân, chỉ mang tính tham khảo. Không phải kết luận ",margin+24,203);
+    const noticeText =
+  "Đây là trải nghiệm cá nhân, chỉ mang tính tham khảo. " +
+  "Không kết luận món ăn an toàn hay không an toàn đối với tất cả người mắc GERD.";
+
+rounded(ctx,margin,160,CARD.width-margin*2,84,20,"#e8f0bd");
+
+printLines(
+  ctx,
+  wrap(ctx,noticeText,CARD.width-margin*2-48),
+  margin+24,
+  194,
+  "bold 25px Arial",
+  31,
+  C.green
+);
 
     drawSurveySection(ctx,"THÔNG TIN MÓN",
       margin,top,infoWidth,infoH,rowsToText(S.info),
