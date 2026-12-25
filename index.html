@@ -1541,7 +1541,70 @@ function showResults(canvases) {
   $("output").hidden = false;
   $("output").scrollIntoView({behavior:"smooth"});
 }
+const SHEET_WEB_APP_URL =
+  "https://script.google.com/macros/s/AKfycbwrKJvdMbi17zTSQX5yiJJ3PqMI5hzljbhNNXAAUjeGgiibX5Jv-zKhI0qH111l5Rs6/exec";
 
+async function imageToPayload(file) {
+  if (!file) return null;
+
+  return {
+    mimeType: file.type || "image/png",
+    data: await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () =>
+        resolve(String(reader.result).split(",")[1]);
+      reader.onerror = () =>
+        reject(new Error("Không đọc được ảnh."));
+      reader.readAsDataURL(file);
+    })
+  };
+}
+
+async function sendFormToSheet(foodFile, menuFile) {
+  const payload = {
+    foodPhoto: await imageToPayload(foodFile),
+    menuPhoto: await imageToPayload(menuFile),
+    dish: val("dish"),
+    shopAddress: val("shopAddress"),
+    visitDate: val("visitDate"),
+    price: val("price"),
+    kind: val("kind"),
+    menuNote: val("menuNote"),
+    ingredients: val("ingredients"),
+    sources: selected("sources"),
+    ingredientTags: checkedTags("ingredientTags"),
+    seasoning: val("seasoning"),
+    methods: selected("methods"),
+    tastes: selected("tastes"),
+    smells: selected("smells"),
+    flavorNote: val("flavorNote"),
+    personalTaste: val("personalTaste"),
+    rating: val("rating"),
+    portion: val("portion"),
+    portionFit: val("portionFit"),
+    portionNote: val("portionNote"),
+    before: selected("before"),
+    beforeOther: val("beforeOther"),
+    during: selected("during"),
+    duringOther: val("duringOther"),
+    after: selected("after"),
+    afterOther: val("afterOther"),
+    when: val("when"),
+    context: val("context"),
+    advice: val("advice"),
+    returnChoice: val("returnChoice"),
+    reason: val("reason")
+  };
+
+  await fetch(SHEET_WEB_APP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(payload)
+  });
+}
 $("form").addEventListener("submit",async event => {
   event.preventDefault();
 $("error").textContent = "";
@@ -1574,6 +1637,7 @@ $("error").textContent = "";
     const menuImage = menuFile ? await readImage(menuFile) : null;
 
     const contentCard = await makeContentCard(foodImage,menuImage);
+   await sendFormToSheet(foodFile, menuFile);
     showResults([makeCover(foodImage),contentCard]);
   } catch (error) {
     console.error(error);
