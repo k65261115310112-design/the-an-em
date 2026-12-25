@@ -894,13 +894,11 @@ function makeContentCard(foodImage, menuImage) {
   const width = CARD.width;
   const margin = CARD.margin;
   const gap = CARD.gap;
-
   const topY = 270;
   const topHeight = 350;
   const infoWidth = 365;
   const photoX = margin + infoWidth + gap;
   const photoWidth = width - margin - photoX;
-
   const halfWidth = (width - margin * 2 - gap) / 2;
   const portionWidth = 345;
   const statusX = margin + portionWidth + gap;
@@ -954,7 +952,7 @@ function makeContentCard(foodImage, menuImage) {
     throw new Error("Không thể đo nội dung thẻ.");
   }
 
-  // Tính chiều cao section theo số dòng của từng câu trả lời.
+  // Tính chiều cao section theo toàn bộ số dòng của từng câu trả lời.
   function estimateSectionHeight(fields, sectionWidth) {
     const innerWidth = sectionWidth - 44;
     let height = 76;
@@ -964,15 +962,9 @@ function makeContentCard(foodImage, menuImage) {
       const options = field[2] || {};
       const font = options.font || "18px Arial";
       const lineHeight = options.lineHeight || 23;
-      const maxLines = options.maxLines || 20;
 
       measure.font = font;
-
-      const lines = wrap(
-        measure,
-        value,
-        innerWidth - 20
-      ).slice(0, maxLines);
+      const lines = wrap(measure, value, innerWidth - 20);
 
       height += 38 + Math.max(1, lines.length) * lineHeight;
     }
@@ -1009,7 +1001,6 @@ function makeContentCard(foodImage, menuImage) {
   const reason = val("reason") || "—";
 
   measure.font = "18px Arial";
-
   const reasonLines = wrap(
     measure,
     reason,
@@ -1330,7 +1321,7 @@ function makeContentCard(foodImage, menuImage) {
     "Chưa có ảnh menu"
   );
 
-  // Thành phần: nhãn xanh lá đậm, câu trả lời nền xanh lá nhạt.
+  // Thành phần.
   drawResultSection(ctx, {
     x: margin,
     y: middleY,
@@ -1341,7 +1332,7 @@ function makeContentCard(foodImage, menuImage) {
     fields: ingredientFields
   });
 
-  // Hương vị: nhãn cam đậm, câu trả lời nền cam nhạt.
+  // Hương vị.
   drawResultSection(ctx, {
     x: margin + halfWidth + gap,
     y: middleY,
@@ -1352,7 +1343,7 @@ function makeContentCard(foodImage, menuImage) {
     fields: flavorFields
   });
 
-  // Khẩu phần: nhãn xanh biển đậm, câu trả lời nền xanh biển nhạt.
+  // Khẩu phần.
   drawResultSection(ctx, {
     x: margin,
     y: bottomY,
@@ -1400,7 +1391,7 @@ function makeContentCard(foodImage, menuImage) {
     returnY + 70
   );
 
-  // Lý do nền hồng nhạt.
+  // Lý do nền hồng nhạt, không giới hạn số dòng.
   drawCardField(
     ctx,
     "Vì sao?",
@@ -1409,7 +1400,6 @@ function makeContentCard(foodImage, menuImage) {
     returnY + 105,
     portionWidth - 44,
     {
-      maxLines: 20,
       answerBg: CARD_STYLE.paleRose,
       answerColor: CARD_STYLE.ink
     }
@@ -1478,8 +1468,7 @@ function makeContentCard(foodImage, menuImage) {
       {
         font: "15px Arial",
         color: "#715c61",
-        lineHeight: 19,
-        maxLines: 100
+        lineHeight: 19
       }
     );
 
@@ -1503,8 +1492,7 @@ function makeContentCard(foodImage, menuImage) {
     statusWidth - 48,
     {
       font: "15px Arial",
-      lineHeight: 18,
-      maxLines: 100
+      lineHeight: 18
     }
   );
 
