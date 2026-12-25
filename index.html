@@ -1028,22 +1028,65 @@ function makeContentCard(foodImage, menuImage) {
     CARD_STYLE.cream
   );
 
-  // Header
-  drawOutline(ctx, 28, 24, width - 56, 125, CARD_STYLE.dark, 26);
-  rounded(ctx, 58, 45, 84, 84, 42, "#e4f1e5");
+  // Header xanh đậm
+rounded(ctx, 28, 24, width - 56, 125, 26, CARD_STYLE.dark);
+ctx.lineWidth = 3;
+ctx.strokeStyle = "#102f25";
+ctx.beginPath();
+ctx.roundRect(29.5, 25.5, width - 59, 122, 25);
+ctx.stroke();
 
-  ctx.fillStyle = CARD_STYLE.dark;
-  ctx.font = "bold 17px Arial";
-  ctx.fillText("ĂN", 86, 78);
-  ctx.fillText("ÊM", 86, 101);
+// Logo tròn
+rounded(ctx, 58, 45, 84, 84, 42, "#e4f1e5");
+ctx.lineWidth = 2;
+ctx.strokeStyle = "#9ac6a5";
+ctx.setLineDash([5, 4]);
+ctx.beginPath();
+ctx.arc(100, 87, 38, 0, Math.PI * 2);
+ctx.stroke();
+ctx.setLineDash([]);
 
-  ctx.fillStyle = CARD_STYLE.white;
-  ctx.font = "bold 31px Arial";
-  ctx.fillText("THẺ TRẢI NGHIỆM MÓN ĂN", 165, 77);
-  ctx.font = "16px Arial";
-  ctx.fillStyle = "#dcefe5";
-  ctx.fillText("Ghi nhận cá nhân · Chia sẻ trải nghiệm", 167, 106);
+ctx.fillStyle = CARD_STYLE.dark;
+ctx.font = "bold 17px Arial";
+ctx.textAlign = "center";
+ctx.fillText("ĂN", 100, 81);
+ctx.fillText("ÊM", 100, 103);
+ctx.textAlign = "left";
 
+// Tiêu đề và phụ đề
+ctx.fillStyle = CARD_STYLE.white;
+ctx.font = "bold 31px Arial";
+ctx.fillText("THẺ TRẢI NGHIỆM MÓN ĂN", 165, 77);
+
+ctx.font = "16px Arial";
+ctx.fillStyle = "#dcefe5";
+ctx.fillText("Ghi nhận cá nhân · Chia sẻ trải nghiệm", 167, 106);
+
+// Biểu tượng bát đơn giản bên phải
+ctx.fillStyle = "#f5d99b";
+ctx.beginPath();
+ctx.ellipse(width - 88, 100, 24, 15, 0, 0, Math.PI);
+ctx.fill();
+
+ctx.strokeStyle = "#f5d99b";
+ctx.lineWidth = 3;
+ctx.beginPath();
+ctx.arc(width - 88, 100, 24, 0, Math.PI);
+ctx.stroke();
+
+ctx.fillStyle = CARD_STYLE.dark;
+ctx.beginPath();
+ctx.arc(width - 96, 101, 2, 0, Math.PI * 2);
+ctx.arc(width - 87, 105, 2, 0, Math.PI * 2);
+ctx.arc(width - 79, 101, 2, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.strokeStyle = "#f5d99b";
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.arc(width - 94, 67, 5, Math.PI, 0);
+ctx.arc(width - 82, 65, 5, Math.PI, 0);
+ctx.stroke();
   // Dải lưu ý
   rounded(ctx, margin, 165, width - margin * 2, 42, 21, "#fff0c9");
   ctx.lineWidth = 2;
