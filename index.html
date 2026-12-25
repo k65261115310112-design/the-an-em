@@ -751,16 +751,37 @@ function drawCardText(ctx, text, x, y, width, options = {}) {
 
 function drawCardField(ctx, label, value, x, y, width, options = {}) {
   ctx.font = "15px Arial";
-  ctx.fillStyle = CARD_STYLE.muted;
+  ctx.fillStyle = options.labelColor || CARD_STYLE.muted;
   ctx.fillText(label, x, y);
 
-  const used = drawCardText(ctx, value || "—", x, y + 24, width, {
-    font: options.font || "18px Arial",
-    lineHeight: 23,
-    maxLines: options.maxLines || 3
+  const answer = value || "—";
+  const font = options.font || "18px Arial";
+  const lineHeight = 23;
+  const paddingX = 10;
+  const paddingY = 8;
+
+  ctx.font = font;
+  const lines = wrap(ctx, answer, width - paddingX * 2)
+    .slice(0, options.maxLines || 3);
+
+  const boxHeight = lines.length * lineHeight + paddingY * 2;
+
+  if (options.answerBg) {
+    rounded(ctx, x, y + 9, width, boxHeight, 12, options.answerBg);
+  }
+
+  ctx.font = font;
+  ctx.fillStyle = options.answerColor || CARD_STYLE.ink;
+
+  lines.forEach((line, index) => {
+    ctx.fillText(
+      line,
+      x + (options.answerBg ? paddingX : 0),
+      y + 9 + paddingY + 16 + index * lineHeight
+    );
   });
 
-  return y + 24 + used + 13;
+  return y + 9 + boxHeight + 13;
 }
 
 function drawCardStars(ctx, rating, x, y) {
@@ -805,12 +826,13 @@ function drawResultPhoto(ctx, image, x, y, width, height, placeholder) {
 }
 
 function drawResultSection(ctx, config) {
-  const { x, y, width, height, title, color, fields } = config;
+  const { x, y, width, height, title, color, lightColor, fields } = config;
 
   drawOutline(ctx, x, y, width, height, color);
   drawPill(ctx, title, x + 22, y + 16, color, width - 44);
 
   let cursorY = y + 76;
+
   for (const field of fields) {
     cursorY = drawCardField(
       ctx,
@@ -819,7 +841,10 @@ function drawResultSection(ctx, config) {
       x + 22,
       cursorY,
       width - 44,
-      field[2] || {}
+      {
+        ...(field[2] || {}),
+        answerBg: lightColor
+      }
     );
   }
 }
@@ -866,7 +891,11 @@ function makeContentCard(foodImage, menuImage) {
   const statusWidth = width - margin - statusX;
 
   const canvasHeight = bottomY + bottomHeight + 35;
-  const { canvas, ctx } = makeCanvas(width, canvasHeight, CARD_STYLE.cream);
+  const { canvas, ctx } = makeCanvas(
+    width,
+    canvasHeight,
+    CARD_STYLE.cream
+  );
 
   // Header
   drawOutline(ctx, 28, 24, width - 56, 125, CARD_STYLE.dark, 26);
@@ -890,7 +919,13 @@ function makeContentCard(foodImage, menuImage) {
   ctx.strokeStyle = "#e6a52b";
   ctx.setLineDash([6, 5]);
   ctx.beginPath();
-  ctx.roundRect(margin + 1, 166, width - margin * 2 - 2, 40, 20);
+  ctx.roundRect(
+    margin + 1,
+    166,
+    width - margin * 2 - 2,
+    40,
+    20
+  );
   ctx.stroke();
   ctx.setLineDash([]);
 
@@ -903,20 +938,56 @@ function makeContentCard(foodImage, menuImage) {
   );
 
   // Thông tin món
-  drawOutline(ctx, margin, topY, infoWidth, topHeight, CARD_STYLE.line);
-  drawPill(ctx, "THÔNG TIN MÓN", margin + 22, topY + 16, CARD_STYLE.green, infoWidth - 44);
+  drawOutline(ctx, margin, topY, infoWidth, topHeight, "#28734f");
+  drawPill(
+    ctx,
+    "THÔNG TIN MÓN",
+    margin + 22,
+    topY + 16,
+    "#28734f",
+    infoWidth - 44
+  );
 
   let infoY = topY + 83;
-  infoY = drawCardField(ctx, "Món", val("dish"), margin + 22, infoY, infoWidth - 44, {
-    font: "bold 20px Arial"
-  });
-  drawCardField(ctx, "Quán & địa chỉ", val("shopAddress"), margin + 22, infoY, infoWidth - 44);
+  infoY = drawCardField(
+    ctx,
+    "Món",
+    val("dish"),
+    margin + 22,
+    infoY,
+    infoWidth - 44,
+    { font: "bold 20px Arial" }
+  );
 
-  rounded(ctx, margin + 18, topY + topHeight - 58, infoWidth - 36, 42, 14, CARD_STYLE.paleYellow);
+  drawCardField(
+    ctx,
+    "Quán & địa chỉ",
+    val("shopAddress"),
+    margin + 22,
+    infoY,
+    infoWidth - 44
+  );
+
+  // Khung đánh giá sao
+  rounded(
+    ctx,
+    margin + 18,
+    topY + topHeight - 58,
+    infoWidth - 36,
+    42,
+    14,
+    CARD_STYLE.paleYellow
+  );
   ctx.lineWidth = 2;
   ctx.strokeStyle = "#e2ac3b";
   ctx.beginPath();
-  ctx.roundRect(margin + 19, topY + topHeight - 57, infoWidth - 38, 40, 13);
+  ctx.roundRect(
+    margin + 19,
+    topY + topHeight - 57,
+    infoWidth - 38,
+    40,
+    13
+  );
   ctx.stroke();
 
   ctx.fillStyle = "#745312";
@@ -925,15 +996,31 @@ function makeContentCard(foodImage, menuImage) {
   drawCardStars(ctx, val("rating"), margin + 133, topY + topHeight - 25);
 
   // Ảnh món và menu
-  drawOutline(ctx, photoX, topY, photoWidth, topHeight, CARD_STYLE.line);
-  drawPill(ctx, "ẢNH MÓN & MENU", photoX + 22, topY + 16, CARD_STYLE.green, photoWidth - 44);
+  drawOutline(ctx, photoX, topY, photoWidth, topHeight, "#28734f");
+  drawPill(
+    ctx,
+    "ẢNH MÓN & MENU",
+    photoX + 22,
+    topY + 16,
+    "#28734f",
+    photoWidth - 44
+  );
 
   const imageGap = 14;
   const imageWidth = (photoWidth - 44 - imageGap) / 2;
   const imageY = topY + 80;
   const imageHeight = topHeight - 99;
 
-  drawResultPhoto(ctx, foodImage, photoX + 22, imageY, imageWidth, imageHeight, "Ảnh món ăn");
+  drawResultPhoto(
+    ctx,
+    foodImage,
+    photoX + 22,
+    imageY,
+    imageWidth,
+    imageHeight,
+    "Ảnh món ăn"
+  );
+
   drawResultPhoto(
     ctx,
     menuImage,
@@ -944,7 +1031,7 @@ function makeContentCard(foodImage, menuImage) {
     "Chưa có ảnh menu"
   );
 
-  // Thành phần
+  // Thành phần: xanh lá đậm, câu trả lời nền xanh lá nhạt
   drawResultSection(ctx, {
     x: margin,
     y: middleY,
@@ -952,80 +1039,176 @@ function makeContentCard(foodImage, menuImage) {
     height: middleHeight,
     title: "THÀNH PHẦN",
     color: "#43845e",
+    lightColor: "#eaf4ed",
     fields: [
       ["Nguyên liệu chính", val("ingredients")],
       ["Nguồn thông tin", selected("sources").join("; ")],
+      [
+        "Thành phần / gia vị cần lưu ý",
+        checkedTags("ingredientTags").join("; ")
+      ],
+      ["Ghi chú thành phần / gia vị", val("seasoning")],
       ["Cách chế biến", selected("methods").join("; ")],
-      ["Gia vị cần lưu ý", checkedTags("ingredientTags").join("; ")],
-      ["Ghi chú", val("seasoning")]
+      ["Thông tin menu", val("menuNote")]
     ]
   });
 
-  // Hương vị
-  const flavorX = margin + halfWidth + gap;
+  // Hương vị: cam đậm, câu trả lời nền cam nhạt
   drawResultSection(ctx, {
-    x: flavorX,
+    x: margin + halfWidth + gap,
     y: middleY,
     width: halfWidth,
     height: middleHeight,
     title: "HƯƠNG VỊ & ĐÁNH GIÁ",
-    color: CARD_STYLE.orange,
+    color: "#a94f18",
+    lightColor: "#fff0e2",
     fields: [
       ["Vị nổi bật", selected("tastes").join("; ")],
       ["Mùi đặc trưng", selected("smells").join("; ")],
-      ["Nhận xét theo khẩu vị cá nhân", val("personalTaste"), { maxLines: 2 }],
+      ["Ghi nhận khác", val("flavorNote")],
+      [
+        "Nhận xét theo khẩu vị cá nhân",
+        val("personalTaste"),
+        { maxLines: 2 }
+      ],
       ["Đánh giá tổng thể", `${val("rating") || "—"}/5 sao`]
     ]
   });
 
-  // Khẩu phần
+  // Khẩu phần: xanh biển đậm, câu trả lời nền xanh biển nhạt
   drawResultSection(ctx, {
     x: margin,
     y: bottomY,
     width: portionWidth,
     height: 175,
     title: "KHẨU PHẦN",
-    color: "#547da8",
+    color: "#37658f",
+    lightColor: "#eaf1fb",
     fields: [
-      ["So với sức ăn", val("portionFit"), { maxLines: 3 }]
+      ["Khẩu phần", val("portion")],
+      [
+        "So với sức ăn",
+        val("portionFit"),
+        { maxLines: 3 }
+      ],
+      ["Ghi nhận khác", val("portionNote")]
     ]
   });
 
-  // Có muốn ăn lại
+  // Khung muốn ăn lại
   const returnY = bottomY + 195;
-  drawOutline(ctx, margin, returnY, portionWidth, bottomHeight - 195, CARD_STYLE.pink);
+  drawOutline(
+    ctx,
+    margin,
+    returnY,
+    portionWidth,
+    bottomHeight - 195,
+    "#c9536a"
+  );
+
   ctx.fillStyle = "#9d354a";
   ctx.font = "bold 17px Arial";
   ctx.fillText("Có muốn ăn lại món này?", margin + 22, returnY + 32);
 
-  rounded(ctx, margin + 22, returnY + 44, 150, 34, 17, "#fde7eb");
+  rounded(
+    ctx,
+    margin + 22,
+    returnY + 44,
+    150,
+    34,
+    17,
+    "#fde7eb"
+  );
   ctx.fillStyle = "#963b4d";
   ctx.font = "bold 15px Arial";
-  ctx.fillText(val("returnChoice") || "—", margin + 36, returnY + 66);
+  ctx.fillText(
+    val("returnChoice") || "—",
+    margin + 36,
+    returnY + 66
+  );
 
-  drawCardField(ctx, "Vì sao?", val("reason"), margin + 22, returnY + 105, portionWidth - 44, {
-    maxLines: 5
-  });
+  drawCardField(
+    ctx,
+    "Vì sao?",
+    val("reason"),
+    margin + 22,
+    returnY + 105,
+    portionWidth - 44,
+    { maxLines: 5 }
+  );
 
-  // Tình trạng và bối cảnh
-  drawOutline(ctx, statusX, bottomY, statusWidth, bottomHeight, CARD_STYLE.pink);
-  drawPill(ctx, "TÌNH TRẠNG & BỐI CẢNH", statusX + 20, bottomY + 16, "#bd4f65", statusWidth - 40);
+  // Tình trạng & bối cảnh
+  drawOutline(
+    ctx,
+    statusX,
+    bottomY,
+    statusWidth,
+    bottomHeight,
+    "#bd4f65"
+  );
+  drawPill(
+    ctx,
+    "TÌNH TRẠNG & BỐI CẢNH",
+    statusX + 20,
+    bottomY + 16,
+    "#bd4f65",
+    statusWidth - 40
+  );
 
   let statusY = bottomY + 72;
-  drawStatusBox(ctx, statusX + 18, statusY, statusWidth - 36, "Trước ăn", pickedText("before", "beforeOther"));
-  statusY += 104;
-  drawStatusBox(ctx, statusX + 18, statusY, statusWidth - 36, "Trong ăn", pickedText("during", "duringOther"));
-  statusY += 104;
-  drawStatusBox(ctx, statusX + 18, statusY, statusWidth - 36, "Sau ăn", pickedText("after", "afterOther"));
 
+  drawStatusBox(
+    ctx,
+    statusX + 18,
+    statusY,
+    statusWidth - 36,
+    "Trước ăn",
+    pickedText("before", "beforeOther")
+  );
+
+  statusY += 104;
+
+  drawStatusBox(
+    ctx,
+    statusX + 18,
+    statusY,
+    statusWidth - 36,
+    "Trong ăn",
+    pickedText("during", "duringOther")
+  );
+
+  statusY += 104;
+
+  drawStatusBox(
+    ctx,
+    statusX + 18,
+    statusY,
+    statusWidth - 36,
+    "Sau ăn",
+    pickedText("after", "afterOther")
+  );
+
+  // Bối cảnh sau ăn
   ctx.fillStyle = CARD_STYLE.muted;
   ctx.font = "14px Arial";
-  ctx.fillText("Bối cảnh thực tế sau ăn", statusX + 24, bottomY + bottomHeight - 45);
-  drawCardText(ctx, val("context") || "—", statusX + 24, bottomY + bottomHeight - 24, statusWidth - 48, {
-    font: "15px Arial",
-    lineHeight: 18,
-    maxLines: 2
-  });
+  ctx.fillText(
+    "Bối cảnh thực tế sau ăn",
+    statusX + 24,
+    bottomY + bottomHeight - 45
+  );
+
+  drawCardText(
+    ctx,
+    val("context") || "—",
+    statusX + 24,
+    bottomY + bottomHeight - 24,
+    statusWidth - 48,
+    {
+      font: "15px Arial",
+      lineHeight: 18,
+      maxLines: 2
+    }
+  );
 
   return Promise.resolve(canvas);
 }
