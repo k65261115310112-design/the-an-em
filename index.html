@@ -1245,14 +1245,15 @@ const returnHeight = Math.max(
     { font: "bold 20px Arial" }
   );
 
-  drawCardField(
-    ctx,
-    "Quán & địa chỉ",
-    val("shopAddress"),
-    margin + 22,
-    infoY,
-    infoWidth - 44
-  );
+  infoY = drawCardField(
+  ctx,
+  "Quán & địa chỉ",
+  val("shopAddress"),
+  margin + 22,
+  infoY,
+  infoWidth - 44
+);
+
 infoY = drawCardField(
   ctx,
   "Giá tham khảo",
