@@ -941,7 +941,7 @@ function makeContentCard(foodImage, menuImage) {
   const margin = CARD.margin;
   const gap = CARD.gap;
   const topY = 270;
-  const topHeight = 350;
+  const topHeight = 390;
   const infoWidth = 365;
   const photoX = margin + infoWidth + gap;
   const photoWidth = width - margin - photoX;
@@ -1253,7 +1253,14 @@ const returnHeight = Math.max(
     infoY,
     infoWidth - 44
   );
-
+infoY = drawCardField(
+  ctx,
+  "Giá tham khảo",
+  val("price"),
+  margin + 22,
+  infoY,
+  infoWidth - 44
+);
   // Đánh giá sao.
   rounded(
     ctx,
