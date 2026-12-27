@@ -105,8 +105,8 @@ button.secondary{background:#66776a}
         </select>
       </label>
       <label class="field">
-        <span class="field-title">Ảnh món ăn <strong class="star">★</strong></span>
-        <input id="foodPhoto" type="file" accept="image/*" required>
+       <span class="field-title">Ảnh món ăn</span>
+       <input id="foodPhoto" type="file" accept="image/*">
         <small>Ảnh nằm trọn trong khung, không bị kéo méo.</small>
       </label>
       <label class="field">
@@ -272,24 +272,13 @@ button.secondary{background:#66776a}
       <textarea id="context" required placeholder="Sau khi ăn bạn làm gì? Ví dụ: đi nhảy, tập thể dục, đi bộ, ngồi học hoặc nằm nghỉ. Ghi hoạt động và thời điểm nếu nhớ."></textarea>
     </label>
     <label class="field">
-      <span class="field-title">Lưu ý / gợi ý gọi món cho người tham khảo</span>
-      <textarea id="advice" placeholder="Ví dụ: Có thể dặn quán ít cay, xin tách riêng nước sốt, hoặc ăn kèm cơm thay vì ăn không."></textarea>
-    </label>
+  <span class="field-title">Lưu ý / gợi ý gọi món cho người tham khảo <strong class="star">★</strong></span>
+  <textarea id="advice" required placeholder="Nếu không có lưu ý, hãy điền: Không có lưu ý."></textarea>
+</label>
     <label class="field">
-      <span class="field-title">Bạn có muốn ăn lại món này không? <strong class="star">★</strong></span>
-      <select id="returnChoice" required>
-        <option value="">— Chọn —</option>
-        <option>Chắc chắn có</option>
-        <option>Có thể có</option>
-        <option>Còn cân nhắc</option>
-        <option>Có lẽ không</option>
-        <option>Chắc chắn không</option>
-      </select>
-    </label>
-    <label class="field">
-      <span class="field-title">Vì sao bạn lựa chọn như vậy? <strong class="star">★</strong></span>
-      <textarea id="reason" required></textarea>
-    </label>
+  <span class="field-title">Bạn có muốn quay lại ăn món này không? Vì sao? <strong class="star">★</strong></span>
+  <textarea id="returnReason" required placeholder="Ví dụ: Có thể có, vì món hợp khẩu vị của mình."></textarea>
+</label>
   </section>
 
   <section class="panel">
@@ -616,20 +605,33 @@ function printLines(ctx,lines,x,y,font,lineHeight,color) {
   });
 }
 
-function drawContained(ctx,image,x,y,width,height) {
-  rounded(ctx,x,y,width,height,12,C.pale);
+function drawContained(ctx, image, x, y, width, height) {
+  rounded(ctx, x, y, width, height, 12, C.pale);
+
+  if (!image) {
+    ctx.fillStyle = C.muted;
+    ctx.font = "24px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(
+      "Chưa có ảnh món ăn",
+      x + width / 2,
+      y + height / 2
+    );
+    ctx.textAlign = "left";
+    return;
+  }
 
   const ratio = Math.min(
-    width/image.naturalWidth,
-    height/image.naturalHeight
+    width / image.naturalWidth,
+    height / image.naturalHeight
   );
-  const dw = image.naturalWidth*ratio;
-  const dh = image.naturalHeight*ratio;
+  const dw = image.naturalWidth * ratio;
+  const dh = image.naturalHeight * ratio;
 
   ctx.drawImage(
     image,
-    x+(width-dw)/2,
-    y+(height-dh)/2,
+    x + (width - dw) / 2,
+    y + (height - dh) / 2,
     dw,
     dh
   );
@@ -1048,20 +1050,18 @@ function makeContentCard(foodImage, menuImage) {
     estimateSectionHeight(portionFields, portionWidth)
   );
 
-  const returnChoice = val("returnChoice") || "—";
-  const reason = val("reason") || "—";
+  const returnReason = val("returnReason") || "—";
+ measure.font = "18px Arial";
+const returnReasonLines = wrap(
+  measure,
+  returnReason,
+  portionWidth - 64
+).length;
 
-  measure.font = "18px Arial";
-  const reasonLines = wrap(
-    measure,
-    reason,
-    portionWidth - 64
-  ).length;
-
-  const returnHeight = Math.max(
-    230,
-    145 + Math.max(1, reasonLines) * 23
-  );
+const returnHeight = Math.max(
+  230,
+  145 + Math.max(1, returnReasonLines) * 23
+);
 
   const returnY = bottomY + portionHeight + gap;
 
@@ -1373,39 +1373,20 @@ function makeContentCard(foodImage, menuImage) {
   );
 
   ctx.fillStyle = "#9d354a";
-  ctx.font = "bold 17px Arial";
-  ctx.fillText(
-    "Có muốn ăn lại món này?",
-    margin + 22,
-    returnY + 32
-  );
-
-  rounded(
-    ctx,
-    margin + 22,
-    returnY + 44,
-    portionWidth - 44,
-    42,
-    14,
-    CARD_STYLE.paleRose
-  );
-
-  ctx.fillStyle = "#963b4d";
-  ctx.font = "bold 15px Arial";
-  ctx.fillText(returnChoice, margin + 34, returnY + 70);
 
   drawCardField(
-    ctx,
-    "Vì sao?",
-    reason,
-    margin + 22,
-    returnY + 105,
-    portionWidth - 44,
-    {
-      answerBg: CARD_STYLE.paleRose,
-      answerColor: CARD_STYLE.ink
-    }
-  );
+  ctx,
+  "Bạn có muốn quay lại ăn món này không? Vì sao?",
+  returnReason,
+  margin + 22,
+  returnY + 32,
+  portionWidth - 44,
+  {
+    maxLines: 100,
+    answerBg: CARD_STYLE.paleRose,
+    answerColor: CARD_STYLE.ink
+  }
+);
 
   // Tình trạng và bối cảnh.
   drawOutline(
@@ -1620,8 +1601,7 @@ async function sendFormToSheet(foodFile, menuFile) {
     when: val("when"),
     context: val("context"),
     advice: val("advice"),
-    returnChoice: val("returnChoice"),
-    reason: val("reason")
+    returnReason: val("returnReason")
   };
 
   await fetch(SHEET_WEB_APP_URL, {
@@ -1658,9 +1638,7 @@ $("error").textContent = "";
 
   try {
     const foodFile = $("foodPhoto").files[0];
-    if (!foodFile) throw new Error("Bạn cần chọn ảnh món ăn.");
-
-    const foodImage = await readImage(foodFile);
+const foodImage = foodFile ? await readImage(foodFile) : null;
     const menuFile = $("menuPhoto").files[0];
     const menuImage = menuFile ? await readImage(menuFile) : null;
 
